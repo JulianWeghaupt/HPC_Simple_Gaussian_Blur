@@ -41,8 +41,28 @@ public class SimpleGaussianBlur
             throw new RuntimeException(e);
         }
 
-        System.out.println(img.getWidth());
-        System.out.println(img.getHeight());
+        BufferedImage result= applyGaussianBlur(img);
+
+        try {
+            writeImageToUri(result, "target/output.png");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static BufferedImage applyGaussianBlur(BufferedImage img) {
+
+        BufferedImage resultImage= new BufferedImage(img.getWidth(), img.getHeight(), BufferedImage.TYPE_3BYTE_BGR);
+
+        resultImage.setData(img.getRaster());
+         // do funny gaussian blur thingy
+
+        return resultImage;
+    }
+
+    private static void writeImageToUri(BufferedImage result, String uri) throws IOException {
+
+        ImageIO.write(result, "PNG", new File(uri));
     }
 }
 
